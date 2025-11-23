@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialConnect - Connect with Friends</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="page active-page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <h1 class="auth-title"><i class="fas fa-users"></i> SocialConnect</h1>
+                <form class="auth-form" id="login-form">
+                    <div class="form-group">
+                        <input type="email" placeholder="Email address" required id="login-email">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" placeholder="Password" required id="login-password">
+                    </div>
+                    <button type="submit" class="auth-button" id="login-button">Log In</button>
+                    <div class="auth-divider"><span>or</span></div>
+                    <a href="#" class="secondary-button" id="create-account-btn">Create New Account</a>
+                </form>
+                <div class="auth-footer">
+                    <a href="#" id="forgot-password">Forgotten password?</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign Up Page -->
+    <div id="signup-page" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <h1 class="auth-title"><i class="fas fa-users"></i> Sign Up</h1>
+                <p class="auth-subtitle">It's quick and easy.</p>
+                <form class="auth-form" id="signup-form">
+                    <div class="name-fields">
+                        <div class="form-group">
+                            <input type="text" placeholder="First name" required id="signup-firstname">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Surname" required id="signup-surname">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email address" required id="signup-email">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" placeholder="New password" required id="signup-password">
+                    </div>
+                    <div class="form-group">
+                        <label>Date of birth</label>
+                        <input type="date" required id="signup-dob">
+                    </div>
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <div class="gender-options">
+                            <label>
+                                <input type="radio" name="gender" value="female"> Female
+                            </label>
+                            <label>
+                                <input type="radio" name="gender" value="male"> Male
+                            </label>
+                            <label>
+                                <input type="radio" name="gender" value="custom"> Custom
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="auth-button" id="signup-button">Sign Up</button>
+                </form>
+                <div class="auth-footer">
+                    <a href="#" id="already-have-account">Already have an account?</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Page -->
+    <div id="app-page" class="page">
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-users"></i>
+                        <span>SocialConnect</span>
+                    </div>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search SocialConnect" id="search-input">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="nav-icons">
+                        <i class="fas fa-home" title="Home"></i>
+                        <i class="fas fa-user-friends" title="Friends"></i>
+                        <i class="fas fa-tv" title="Watch"></i>
+                        <i class="fas fa-store" title="Marketplace"></i>
+                        <i class="fas fa-users" title="Groups"></i>
+                        <i class="fas fa-bell" title="Notifications" id="notification-icon">
+                            <span class="notification-badge" id="notification-count">3</span>
+                        </i>
+                        <i class="fas fa-comment" title="Messages" id="messages-icon">
+                            <span class="notification-badge" id="message-count">2</span>
+                        </i>
+                        <i class="fas fa-moon" title="Dark Mode" id="dark-mode-toggle"></i>
+                    </div>
+                    <div class="user-profile" id="user-profile-menu">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profile" id="user-avatar">
+                        <span id="user-name">John Doe</span>
+                        <i class="fas fa-caret-down" id="user-menu-toggle"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- User Dropdown Menu -->
+        <div class="sidebar user-menu" id="user-menu">
+            <ul class="sidebar-menu">
+                <li><a href="#" id="edit-profile-btn"><i class="fas fa-user-edit"></i> Edit Profile</a></li>
+                <li><a href="#" id="change-dp-btn"><i class="fas fa-camera"></i> Change Profile Picture</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="#" id="logout-button"><i class="fas fa-sign-out-alt"></i> Log Out</a></li>
+            </ul>
+        </div>
+
+        <!-- Notification Panel -->
+        <div class="notification-panel" id="notification-panel">
+            <div class="notification-item">
+                <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Sarah" class="notification-avatar">
+                <div class="notification-content">
+                    <div class="notification-text"><strong>Sarah Johnson</strong> sent you a friend request</div>
+                    <div class="notification-time">5 minutes ago</div>
+                </div>
+            </div>
+            <div class="notification-item">
+                <img src="https://randomuser.me/api/portraits/men/44.jpg" alt="Michael" class="notification-avatar">
+                <div class="notification-content">
+                    <div class="notification-text"><strong>Michael Brown</strong> liked your post</div>
+                    <div class="notification-time">1 hour ago</div>
+                </div>
+            </div>
+            <div class="notification-item">
+                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emma" class="notification-avatar">
+                <div class="notification-content">
+                    <div class="notification-text"><strong>Emma Wilson</strong> commented on your photo</div>
+                    <div class="notification-time">3 hours ago</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messaging Container -->
+        <div class="messaging-container" id="messaging-container">
+            <div class="messaging-header">
+                <h3>Messages</h3>
+                <div class="messaging-controls">
+                    <i class="fas fa-video"></i>
+                    <i class="fas fa-phone"></i>
+                    <i class="fas fa-times" id="close-messages"></i>
+                </div>
+            </div>
+            <div class="messaging-body" id="messaging-body">
+                <div class="message">
+                    <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Sarah" class="message-avatar">
+                    <div class="message-content">
+                        <p>Hey, how are you doing?</p>
+                        <div class="message-time">10:30 AM</div>
+                    </div>
+                </div>
+                <div class="message own">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="You" class="message-avatar">
+                    <div class="message-content">
+                        <p>I'm good! Just finished that project we talked about</p>
+                        <div class="message-time">10:32 AM</div>
+                    </div>
+                </div>
+                <div class="message">
+                    <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Sarah" class="message-avatar">
+                    <div class="message-content">
+                        <p>That's awesome! Can't wait to see it</p>
+                        <div class="message-time">10:33 AM</div>
+                    </div>
+                </div>
+            </div>
+            <div class="messaging-footer">
+                <div class="message-input">
+                    <input type="text" placeholder="Type a message..." id="message-input">
+                    <button id="send-message"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="main-content">
+                <!-- Left Sidebar -->
+                <div class="left-sidebar">
+                    <div class="sidebar">
+                        <div class="user-profile-card">
+                            <div class="profile-header">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profile" id="sidebar-user-avatar">
+                                <h3 id="sidebar-user-name">John Doe</h3>
+                                <p id="user-status">🟢 Online</p>
+                            </div>
+                            <button class="status-update-btn" id="update-status-btn">
+                                <i class="fas fa-pencil-alt"></i> Update Status
+                            </button>
+                        </div>
+                        <ul class="sidebar-menu">
+                            <li><a href="#"><i class="fas fa-user-friends"></i> Friends</a></li>
+                            <li><a href="#"><i class="fas fa-users"></i> Groups</a></li>
+                            <li><a href="#"><i class="fas fa-store"></i> Marketplace</a></li>
+                            <li><a href="#"><i class="fas fa-tv"></i> Watch</a></li>
+                            <li><a href="#"><i class="fas fa-history"></i> Memories</a></li>
+                            <li><a href="#"><i class="fas fa-bookmark"></i> Saved</a></li>
+                            <li><a href="#"><i class="fas fa-flag"></i> Pages</a></li>
+                            <li><a href="#"><i class="fas fa-calendar"></i> Events</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sidebar">
+                        <h3 class="sidebar-title">Friend Requests</h3>
+                        <div class="friend-request">
+                            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Sarah" class="friend-request-avatar">
+                            <div class="friend-request-info">
+                                <div class="friend-request-name">Sarah Johnson</div>
+                                <div class="friend-request-mutual">5 mutual friends</div>
+                            </div>
+                            <div class="friend-request-actions">
+                                <button class="friend-request-btn accept-btn">Accept</button>
+                                <button class="friend-request-btn decline-btn">Decline</button>
+                            </div>
+                        </div>
+                        <div class="friend-request">
+                            <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="David" class="friend-request-avatar">
+                            <div class="friend-request-info">
+                                <div class="friend-request-name">David Miller</div>
+                                <div class="friend-request-mutual">2 mutual friends</div>
+                            </div>
+                            <div class="friend-request-actions">
+                                <button class="friend-request-btn accept-btn">Accept</button>
+                                <button class="friend-request-btn decline-btn">Decline</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar">
+                        <h3 class="sidebar-title">Your Shortcuts</h3>
+                        <ul class="sidebar-menu">
+                            <li><a href="#"><i class="fas fa-gamepad"></i> Games</a></li>
+                            <li><a href="#"><i class="fas fa-graduation-cap"></i> Courses</a></li>
+                            <li><a href="#"><i class="fas fa-newspaper"></i> News</a></li>
+                            <li><a href="#"><i class="fas fa-cloud-sun"></i> Weather</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Main Feed -->
+                <div class="feed">
+                    <!-- Stories -->
+                    <div class="stories">
+                        <div class="story create-story" id="create-story-btn">
+                            <i class="fas fa-plus"></i>
+                            <span class="story-title">Create Story</span>
+                        </div>
+                        <!-- Stories will be dynamically added here -->
+                    </div>
+
+                    <!-- Create Post -->
+                    <div class="create-post">
+                        <div class="post-input">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" id="current-user-avatar">
+                            <input type="text" placeholder="What's on your mind, John?" id="post-text-input">
+                        </div>
+                        <div class="post-actions">
+                            <div class="post-action live-video">
+                                <i class="fas fa-video"></i>
+                                <span>Live Video</span>
+                            </div>
+                            <div class="post-action photo-video" id="upload-photo-btn">
+                                <i class="fas fa-photo-video"></i>
+                                <span>Photo/Video</span>
+                            </div>
+                            <div class="post-action feeling-activity">
+                                <i class="fas fa-smile"></i>
+                                <span>Feeling/Activity</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Posts Container -->
+                    <div id="posts-container"></div>
+                </div>
+
+                <!-- Right Sidebar -->
+                <div class="right-sidebar">
+                    <div class="sidebar">
+                        <h3 class="sidebar-title">Sponsored</h3>
+                        <!-- Sponsored content -->
+                    </div>
+                    
+                    <div class="sidebar">
+                        <div class="contacts-header">
+                            <h3 class="sidebar-title">Contacts</h3>
+                            <div class="contact-controls">
+                                <i class="fas fa-video"></i>
+                                <i class="fas fa-search"></i>
+                                <i class="fas fa-ellipsis-h"></i>
+                            </div>
+                        </div>
+                        <!-- Contacts will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="upload-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Post</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="post-author">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" id="modal-user-avatar">
+                    <div>
+                        <h4 id="modal-user-name">John Doe</h4>
+                        <select id="post-privacy">
+                            <option value="public">🌐 Public</option>
+                            <option value="friends">👥 Friends</option>
+                            <option value="only-me">🔒 Only me</option>
+                        </select>
+                    </div>
+                </div>
+                <textarea placeholder="What's on your mind?" id="post-content"></textarea>
+                <div class="upload-preview" id="upload-preview">
+                    <!-- Preview will appear here -->
+                </div>
+                <div class="modal-actions">
+                    <label for="file-upload" class="file-upload-label">
+                        <i class="fas fa-photo-video"></i> Add Photo/Video
+                    </label>
+                    <input type="file" id="file-upload" accept="image/*,video/*" multiple style="display: none;">
+                    <button class="post-submit-btn" id="submit-post">Post</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="profile-pic-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Update Profile Picture</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="upload-area" id="dp-upload-area">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag & drop your photo here or click to browse</p>
+                    <input type="file" id="dp-upload" accept="image/*" style="display: none;">
+                </div>
+                <div class="preview-area" id="dp-preview">
+                    <!-- Preview will appear here -->
+                </div>
+                <div class="modal-actions">
+                    <button class="cancel-btn" id="cancel-dp-upload">Cancel</button>
+                    <button class="save-btn" id="save-dp">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="status-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Update Status</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="status-author">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" id="status-user-avatar">
+                    <div>
+                        <h4 id="status-user-name">John Doe</h4>
+                        <select id="status-privacy">
+                            <option value="public">🌐 Public</option>
+                            <option value="friends">👥 Friends</option>
+                            <option value="only-me">🔒 Only me</option>
+                        </select>
+                    </div>
+                </div>
+                <textarea placeholder="What's on your mind?" id="status-content"></textarea>
+                <div class="modal-actions">
+                    <button class="cancel-btn" id="cancel-status">Cancel</button>
+                    <button class="save-btn" id="save-status">Update Status</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="story-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Story</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="upload-area" id="story-upload-area">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag & drop your photo or video here or click to browse</p>
+                    <input type="file" id="story-upload" accept="image/*,video/*" style="display: none;">
+                </div>
+                <div class="preview-area" id="story-preview">
+                    <!-- Preview will appear here -->
+                </div>
+                <div class="modal-actions">
+                    <button class="cancel-btn" id="cancel-story">Cancel</button>
+                    <button class="save-btn" id="save-story">Share Story</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <span id="notification-text"></span>
+    </div>
+<script src="app.js"></script>
+</body>
+</html>
